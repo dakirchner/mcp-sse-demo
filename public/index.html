@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCP SSE Protocol Demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔌 MCP Server-Sent Events Demo</h1>
+            <p class="subtitle">Educational demonstration of the SSE protocol used by MCP servers</p>
+            <div class="connection-status">
+                <span class="status-indicator" id="statusIndicator">●</span>
+                <span id="statusText">Disconnected</span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="info-panel">
+                <h2>📚 SSE Protocol</h2>
+                <div class="info-section">
+                    <h3>What is SSE?</h3>
+                    <p>Server-Sent Events (SSE) is a standard for pushing real-time updates from server to client over HTTP.</p>
+                    
+                    <h3>Key Concepts</h3>
+                    <ul>
+                        <li><strong>Unidirectional:</strong> Server → Client only</li>
+                        <li><strong>Persistent Connection:</strong> One long-lived HTTP connection</li>
+                        <li><strong>Text-based:</strong> Uses simple text format</li>
+                        <li><strong>Auto-reconnect:</strong> Browser handles reconnection</li>
+                    </ul>
+
+                    <h3>SSE in MCP</h3>
+                    <p>MCP uses SSE for bidirectional communication:</p>
+                    <ul>
+                        <li>SSE: Server → Client events</li>
+                        <li>HTTP POST: Client → Server requests</li>
+                    </ul>
+
+                    <h3>Message Flow</h3>
+                    <div class="flow-diagram">
+                        <div class="flow-step">
+                            <div class="flow-label">1. Connect</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-desc">GET /sse</div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="flow-label">2. Request</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-desc">POST /message</div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="flow-label">3. Response</div>
+                            <div class="flow-arrow">←</div>
+                            <div class="flow-desc">SSE event</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3>🎯 Try It Out</h3>
+                    <p>Use the tool panel to invoke MCP tools and watch the SSE communication in real-time!</p>
+                </div>
+            </aside>
+
+            <main class="content-area">
+                <section class="tools-panel">
+                    <h2>🔧 MCP Tools</h2>
+                    <div class="tool-grid">
+                        <div class="tool-card">
+                            <h3>Echo Tool</h3>
+                            <p>Echoes back your message</p>
+                            <input type="text" id="echoInput" placeholder="Enter message..." value="Hello, MCP!">
+                            <button onclick="callEcho()">Call Echo</button>
+                        </div>
+
+                        <div class="tool-card">
+                            <h3>Calculator Tool</h3>
+                            <p>Performs simple calculations</p>
+                            <div class="calc-inputs">
+                                <input type="number" id="calcA" value="10" style="width: 60px;">
+                                <select id="calcOp">
+                                    <option value="add">+</option>
+                                    <option value="subtract">-</option>
+                                    <option value="multiply">×</option>
+                                    <option value="divide">÷</option>
+                                </select>
+                                <input type="number" id="calcB" value="5" style="width: 60px;">
+                            </div>
+                            <button onclick="callCalculate()">Calculate</button>
+                        </div>
+
+                        <div class="tool-card">
+                            <h3>Timestamp Tool</h3>
+                            <p>Gets current server time</p>
+                            <button onclick="callTimestamp()">Get Timestamp</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="events-panel">
+                    <div class="panel-header">
+                        <h2>📊 Live Event Stream</h2>
+                        <div class="panel-controls">
+                            <button onclick="clearEvents()" class="btn-clear">Clear</button>
+                            <label>
+                                <input type="checkbox" id="autoScroll" checked> Auto-scroll
+                            </label>
+                        </div>
+                    </div>
+                    <div class="events-container" id="eventsContainer">
+                        <div class="event-placeholder">
+                            <p>Waiting for events...</p>
+                            <p class="hint">Try calling a tool to see SSE messages</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="messages-panel">
+                    <div class="panel-header">
+                        <h2>💬 Message Inspector</h2>
+                        <button onclick="clearMessages()" class="btn-clear">Clear</button>
+                    </div>
+                    <div class="messages-container" id="messagesContainer">
+                        <div class="message-placeholder">
+                            <p>No messages yet</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="client.js"></script>
+</body>
+</html>
